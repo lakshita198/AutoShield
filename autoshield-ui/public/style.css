@@ -1,0 +1,84 @@
+body { 
+  background-color: #0e0e10;
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 30px;
+}
+
+h1 {
+  color: #00b7ff;
+  margin-bottom: 20px;
+}
+
+.button-container {
+  margin-bottom: 25px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  margin: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.delete-btn {
+  background-color: #ff4747;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+.section {
+  background-color: #1a1a1d;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 55%;
+  text-align: left;
+}
+
+.section label {
+  display: inline-block;
+  width: 100px;
+}
+
+.section input {
+  width: 70%;
+  padding: 6px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #333;
+  background-color: #121417;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+pre {
+  background-color: #121417;
+  border-radius: 12px;
+  padding: 20px;
+  width: 75%;
+  margin: 20px auto;
+  text-align: left;
+  font-size: 18px;
+  overflow-x: auto;
+  border: 1px solid #007bff;
+  min-height: 250px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 255, 0.5);
+}
+

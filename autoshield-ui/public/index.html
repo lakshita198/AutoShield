@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AutoShield Control Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🛡️ AutoShield Control Panel</h1>
+
+  <div class="button-container">
+    <button onclick="showUserMgmt()">User & Group Management</button>
+    <button onclick="runModule('process_service')">Process & Service Monitoring</button>
+    <button onclick="runModule('storage')">Storage Guardian</button>
+    <button onclick="runModule('backup')">Backup & Recovery</button>
+    <button onclick="showReports()">Audit & Reports</button>
+  </div>
+
+  <!-- USER MANAGEMENT -->
+  <div id="userMgmt" class="hidden section">
+    <h2>User & Group Management</h2>
+
+    <form id="userForm">
+      <h3>Add User</h3>
+      <label>Username:</label>
+      <input type="text" id="username" placeholder="Enter username" required><br>
+      <label>Group:</label>
+      <input type="text" id="group" placeholder="Enter group" required><br>
+      <label>Password:</label>
+      <input type="password" id="password" placeholder="Enter password" required><br>
+      <button type="button" onclick="addUser()">➕ Add User</button>
+    </form>
+
+    <hr>
+
+    <form id="deleteForm">
+      <h3>Delete User</h3>
+      <label>Username:</label>
+      <input type="text" id="delUsername" placeholder="Enter username to delete" required><br>
+      <button type="button" class="delete-btn" onclick="deleteUser()">🗑️ Delete User</button>
+    </form>
+  </div>
+
+  <!-- REPORTS -->
+  <div id="reportSection" class="hidden section">
+    <h2>Audit & Reports</h2>
+    <button onclick="generateReport()">📄 Generate Report</button>
+    <pre id="reportOutput">No report generated yet...</pre>
+  </div>
+
+  <h2>Output</h2>
+  <pre id="output">Click a button to run a module...</pre>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

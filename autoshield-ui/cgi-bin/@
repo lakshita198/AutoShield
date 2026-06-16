@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+
+import cgi
+import subprocess
+import os
+
+print("Content-Type: text/plain\n")
+
+form = cgi.FieldStorage()
+module = form.getvalue("module")
+action = form.getvalue("action")
+username = form.getvalue("username")
+group = form.getvalue("group")
+password = form.getvalue("password")
+
+# Map module names to scripts
+modules_map = {
+    "process": "/opt/autoshield/modules/process_monitor.sh",
+    "storage": "/opt/autoshield/modules/storage_guard.sh",
+    "firewall": "/opt/autoshield/modules/firewall_guard.sh",
+    "backup": "/opt/autoshield/modules/backup.sh"
+}
+
+# Function to remove leftover lock files
+def remove_locks():
+    locks = ["/etc/passwd.lock", "/etc/group.lock", "/etc/shadow.lock"]
+    for lock in locks:
+        if os.path.exists(lock):
+            try:
+                os.remove(lock)
+            except Exception as e:
+                print(f"❌ Could not remove lock {lock}: {e}")
+
+try:
+    if module == "user_group":
+        # Clean any leftover lock files before useradd/userdel
+        remove_locks()
+
+        if action == "add_user" and username and group and password:
+            cmd = f"useradd -m -G {group} {username} && echo '{username}:{password}' | chpasswd"
+            result = subprocess.run(cmd, shell=True, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+            output = result.stdout if result.returncode == 0 else f"❌ Error:\n{result.stderr}"
+            print(output)
+
+        elif action == "delete_user" and username:
+            cmd = f"userdel -r {username}"
+            result = subprocess.run(cmd, shell=True, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+            output = result.stdout if result.returncode == 0 else f"❌ Error:\n{result.stderr}"
+            print(output)
+
+        else:
+            print("❌ Missing parameters for user management")
+
+    elif module == "audit" and action == "generate_report":
+        report_file = "/opt/autoshield/modules/report.txt"
+        if os.path.exists(report_file):
+            with open(report_file, "r") as f:
+                print(f.read())
+        else:
+            print("❌ Report file not found")
+
+    elif module in modules_map:
+        cmd = modules_map[module]
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        output = result.stdout if result.returncode == 0 else f"❌ Error:\n{result.stderr}"
+        print(output)
+
+    else:
+        print("❌ Invalid module")
+
+except Exception as e:
+    print(f"❌ Exception:\n{e}")
+
